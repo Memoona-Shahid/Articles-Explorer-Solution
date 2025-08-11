@@ -1,0 +1,42 @@
+﻿@model ArticlesExplorer.Models.ArticlesView
+
+
+<h2>Add New Article</h2>
+
+<form asp-action="AddArticle" method="post">
+    <div>
+        <label>Title</label>
+        <input asp-for="Title" />
+    </div>
+    <div>
+        <label>Description</label>
+        <input asp-for="Description" />
+    </div>
+    <div>
+        <label>Link</label>
+        <input asp-for="Link" />
+    </div>
+
+    <div>
+        <label>Image URL</label>
+        <input asp-for="Image_Url" />
+    </div>
+    <div>
+        <label>Source Name</label>
+        <input asp-for="Source_Name" />
+    </div>
+    <div>
+        <label>Source URL</label>
+        <input asp-for="Source_Url" />
+    </div>
+    <div>
+        <label>Source Icon</label>
+        <input asp-for="Source_Icon" />
+    </div>
+    <button type="submit">Add Article</button>
+</form>
+
+@if (ViewBag.Error != null)
+{
+    <p>@ViewBag.Error</p>
+}

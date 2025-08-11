@@ -1,0 +1,26 @@
+﻿@model ArticlesExplorer.Models.ArticlesView
+
+@{
+    ViewData["Title"] = "Article Details";
+}
+
+<h2>Article Details</h2>
+
+<div style=" max-width: 600px;">
+    <img src="@Model.Image_Url" alt="Image" style="width: 100%;" />
+
+    <h4>@Model.Title</h4>
+
+    <p>@Model.Description</p>
+
+    <div style="display: flex; gap: 10px;">
+        <h5>Source:</h5>
+        <a href="@Model.Source_Url">
+            <img src="@Model.Source_Icon" alt="Source Icon" style="width: 30px; height: 30px;" />
+        </a> 
+        <strong>@Model.Source_Name</strong>
+    </div>
+</div>
+<p>
+    
+    <a href="@Url.Action("Articles", "Home")">Back to Articles</a>

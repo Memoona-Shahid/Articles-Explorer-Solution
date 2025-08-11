@@ -1,0 +1,64 @@
+﻿@model List<ArticlesExplorer.Models.ArticlesView>
+
+@{
+    ViewData["Title"] = "Articles";
+    int currentPage = ViewBag.CurrentPage != null ? (int)ViewBag.CurrentPage : 1;
+    int totalPages = ViewBag.TotalPages != null ? (int)ViewBag.TotalPages : 1;
+    string searchQuery = ViewBag.Search ?? "";
+}
+
+<h2>Articles</h2>
+<!-- View -->
+<a asp-action="AddArticle" asp-controller="Home" class="btn btn-success mb-3">+ Add New Article</a>
+
+@if (ViewBag.Error != null)
+{
+    <div>@ViewBag.Error</div>
+}
+else
+{
+    <form method="get" asp-action="Articles" asp-controller="Home">
+        <input type="text" name="search" value="@searchQuery" placeholder="Search by title" />
+        <input type="submit" value="Search" />
+    </form>
+
+    <p>Page @currentPage of @totalPages</p>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+
+        @foreach (var article in Model)
+        {
+            <div style="border: 1px solid #000; width: 30%; padding: 10px; box-sizing: border-box;">
+                <img src="@article.Image_Url" alt="Image" style="width: 100%; height: 200px; object-fit: cover;" />
+                <h3>@article.Title</h3>
+                <p>@article.Description</p>
+
+                <a asp-controller="Home" asp-action="Details"
+                   asp-route-title="@article.Title"
+                   asp-route-description="@article.Description"
+                   asp-route-imageUrl="@article.Image_Url"
+                   asp-route-sourceIcon="@article.Source_Icon"
+                   asp-route-sourceName="@article.Source_Name"
+                   asp-route-sourceUrl="@article.Source_Url">
+                    See Details
+                </a>
+            </div>
+        }
+       
+
+
+        }
+    </div>
+
+    <div style="margin-top: 10px;">
+        @if (currentPage > 1)
+        {
+            <a href="@Url.Action("Articles", "Home", new { page = currentPage - 1, search = searchQuery })">Previous</a>
+        }
+
+        @if (currentPage < totalPages)
+        {
+            <a href="@Url.Action("Articles", "Home", new { page = currentPage + 1, search = searchQuery })" style="margin-left: 10px;">Next</a>
+        }
+    </div>
+}
